@@ -1,0 +1,20 @@
+@'
+[Unit]
+Description=CloudApp Python Health Service
+After=network.target
+
+[Service]
+Type=simple
+# WHY: Least privilege—limits blast radius if the Python process is compromised
+User=cloudapp
+Group=cloudapp
+WorkingDirectory=/opt/cloudapp
+Environment=APP_PORT=8080
+ExecStart=/usr/bin/python3 /opt/cloudapp/app.py
+# WHY: Self-healing—automatically restarts if the process crashes or is killed
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+'@ | Set-Content -Path "app\cloudapp.service" -Encoding UTF8
